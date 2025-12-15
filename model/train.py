@@ -115,4 +115,3 @@ if __name__ == "__main__":
         device=args.device,
         output_path=output,
     )
-

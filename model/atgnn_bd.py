@@ -121,4 +121,3 @@ def build_card_device_graph(batch: Dict[str, Tensor]) -> Tuple[Tensor, Tensor]:
     )
     edge_index = torch.cat([edges_card_device, edges_device_merchant], dim=1)
     return x, edge_index
-

@@ -64,7 +64,9 @@ class ModelServer:
             dtype=torch.float32,
             device=self.device,
         )
-        edge_index = torch.tensor(payload.edge_index, dtype=torch.long, device=self.device)
+        edge_index = torch.tensor(
+            payload.edge_index, dtype=torch.long, device=self.device
+        )
         with torch.no_grad():
             scores, _ = self.model(x, edge_index)
         latency_ms = (time.perf_counter() - start) * 1000
@@ -132,4 +134,3 @@ async def infer(request: InferenceRequest) -> InferenceResponse:
     await queue.put({"request": request, "future": future})
     score = await future
     return InferenceResponse(scores=[score], latency_ms=0.0, model_ts=server.model_ts)
-
