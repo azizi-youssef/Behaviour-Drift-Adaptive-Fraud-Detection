@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+torch
+torchvision
+torchaudio
+torch-geometric
+pyflink
+aiohttp
+cassandra-driver
+pandas
+numpy
+
